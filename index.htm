@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Генератор и проверщик паролей</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Пароли и PIN-коды</h1>
+
+    <section>
+      <h2>Генератор</h2>
+      <label>Тип
+        <select id="type">
+          <option value="password">Пароль</option>
+          <option value="pin">PIN-код</option>
+        </select>
+      </label>
+      <label>Длина: <b id="lengthValue">12</b>
+        <input type="range" id="length" min="6" max="32" value="12">
+      </label>
+      <div id="options">
+        <label><input type="checkbox" id="lower" checked> строчные a–z</label>
+        <label><input type="checkbox" id="upper" checked> заглавные A–Z</label>
+        <label><input type="checkbox" id="digits" checked> цифры 0–9</label>
+        <label><input type="checkbox" id="symbols" checked> символы !@#$</label>
+      </div>
+      <button id="generate">Сгенерировать</button>
+      <div class="row">
+        <output id="result">—</output>
+        <button id="copy">Копировать</button>
+      </div>
+      <p id="message" role="status"></p>
+    </section>
+
+    <section>
+      <h2>Проверка надёжности</h2>
+      <div class="row">
+        <input type="password" id="check" placeholder="Введите пароль или PIN" autocomplete="off">
+        <button id="show">Показать</button>
+      </div>
+      <div class="meter"><div id="bar"></div></div>
+      <p id="strength">Начните вводить</p>
+      <ul id="tips"></ul>
+    </section>
+
+    <section>
+      <h2>История генераций</h2>
+      <ul id="history"></ul>
+      <button id="clear">Очистить историю</button>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
